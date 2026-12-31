@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110d17">
+<title>这一年，有你真好 · 给老婆的 2027 元旦礼物</title>
+<link rel="stylesheet" href="film.css">
+<script src="film.js" defer></script>
+</head>
+<body>
+<form id="gate" aria-labelledby="invitation" autocomplete="off">
+ <svg width="112" height="82" viewBox="0 0 112 82" aria-hidden="true">
+  <rect x="10" y="12" width="92" height="60" rx="6" fill="#792638" stroke="#f6bd92"/>
+  <path d="M12 70L47 41H65L100 70" fill="#a53439" stroke="#e49973"/>
+  <path d="M11 15L51 46Q56 50 61 46L101 15" fill="#b44642" stroke="#ffce96"/>
+  <circle cx="56" cy="47" r="13" fill="#8a2031" stroke="#ffc697"/>
+  <path d="M56 54C39 42 54 38 56 45C58 38 73 42 56 54" fill="#ffce96"/>
+ </svg>
+ <h1 id="invitation">老婆，亲启</h1>
+ <label for="password">请输入 8 位数字密码</label>
+ <input id="password" type="password" inputmode="numeric" enterkeyhint="go" aria-describedby="gateError" autocomplete="off" required>
+ <span id="gateError" role="alert"></span>
+ <button class="primary" type="submit" disabled>打开礼物</button>
+ <noscript>请开启 JavaScript 后打开礼物。</noscript>
+</form>
+<template id="film">
+<main id="movie" data-phase="cover">
+ <section class="picture" id="picture" aria-label="电影画面">
+  <img id="frame" alt="暖灯下的红色礼盒" fetchpriority="high">
+  <canvas id="scene" aria-hidden="true" hidden></canvas>
+  <canvas id="transition" aria-hidden="true" hidden></canvas>
+  <button class="hotspot" id="hotspot" hidden><span class="target" aria-hidden="true">✦</span><span id="hotspotLabel"></span></button>
+ </section>
+ <div id="veil" aria-hidden="true"></div>
+ <div id="poster">
+  <div class="date">2027 &nbsp;·&nbsp; 01 &nbsp;·&nbsp; 01</div>
+  <h1 id="title">这一年，<br>有你真好</h1>
+  <p id="dedication">给老婆的 2027 元旦礼物</p>
+  <div class="play">
+   <button id="start" class="primary"><span aria-hidden="true">▶</span> 开始播放</button>
+   <button id="listen" aria-pressed="true">配乐已开</button>
+  </div>
+ </div>
+ <p id="caption" role="status" aria-live="polite"></p>
+ <p id="status" role="status" hidden></p>
+ <div id="actions">
+  <button id="action" class="primary" hidden></button>
+  <fieldset id="choices" hidden><legend>选一条裙子</legend><div id="swatches"></div></fieldset>
+  <fieldset id="replies" hidden><legend>老板娘怎么说？</legend></fieldset>
+  <button id="replay" hidden>重播全片</button>
+ </div>
+ <button id="toggle" aria-label="播放控制" aria-expanded="false" aria-controls="controls" hidden>···</button>
+ <section id="controls" aria-label="播放控制" hidden>
+  <div class="line"><span id="place"></span><button id="hide" aria-label="收起播放控制">×</button></div>
+  <nav aria-label="选择回忆" id="chapters"></nav>
+  <div class="tools">
+   <button id="skip" hidden>继续</button>
+   <button id="pause" aria-pressed="false">暂停</button>
+   <button id="restart">重播本幕</button>
+   <button id="sound" aria-pressed="true">配乐已开</button>
+   <button id="mode" aria-pressed="false">切换到静帧</button>
+  </div>
+ </section>
+</main>
+<dialog id="letter" aria-labelledby="letter-title">
+ <div class="letter-paper">
+  <form method="dialog"><button class="close-letter" aria-label="合上信" autofocus>✕</button></form>
+  <div class="letter-date">2027 年 1 月 1 日</div>
+  <h2 id="letter-title">老婆，</h2>
+  <div id="letterBody"></div>
+  <p class="signature">陪你慢慢变老的老公</p>
+  <form method="dialog"><button class="fold-letter">合上信</button></form>
+ </div>
+</dialog>
+</template>
+</body>
+</html>
