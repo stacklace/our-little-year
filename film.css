@@ -118,3 +118,8 @@ dialog{background:#f5e9d8;color:#442536;padding:0;border:1px solid #dfba93;borde
  #replies button{font-size:12px;padding-inline:5px}
  .tools{font-size:12px;flex-wrap:wrap}
 }
+#gate progress{width:172px;height:6px;accent-color:#ffc697;margin-bottom:14px}
+@media(prefers-reduced-motion:no-preference){
+ #gate[aria-busy=true] svg{animation:floatLetter 1.8s ease-in-out infinite alternate}
+ @keyframes floatLetter{to{transform:translateY(-7px) rotate(-3deg)}}
+}
